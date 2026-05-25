@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+
+    "target": "ESNext",
+
+    "module": "NodeNext",
+
+    "moduleResolution": "NodeNext",
+
+    "resolveJsonModule": true,
+
+    "allowJs": true,
+
+    "strict": true,
+
+    "esModuleInterop": true,
+
+    "skipLibCheck": true,
+
+    "forceConsistentCasingInFileNames": true,
+
+    "types": ["node", "@playwright/test"]
+
+  },
+
+  "include": [
+    "tests",
+    "pages",
+    "utils",
+    "fixtures",
+    "playwright.config.ts"
+  ]
+}
