@@ -98,13 +98,20 @@ export class HomePage extends BasePage {
         this.continueBrowsingAfterSubscription = page.getByRole('button', { name: 'Continue' });
     }
 
-    async returnToHomepage() {
-        await this.MacMlogo.click();
-        await expect(this.MacMlogo).toBeVisible();
-        await expect(this.clickableBookLinks.first()).toBeVisible();
-        logger.info('Returned to homepage');
-    }
-
+    // async returnToHomepage() {
+    //     await this.MacMlogo.click();
+    //     await expect(this.MacMlogo).toBeVisible();
+    //     await expect(this.clickableBookLinks.first()).toBeVisible();
+    //     logger.info('Returned to homepage');
+    // }
+async returnToHomepage() {
+    await this.MacMlogo.click();
+    await this.page.waitForLoadState('networkidle');
+    await expect(
+        this.page.locator('[data-component="isbn-list"]').first()
+    ).toBeVisible();
+    logger.info('Returned to homepage');
+}
     async getHomepageBookCards() {
         return this.bookCardsHomepage.evaluateAll((items) =>
             items.map((item) => ({
