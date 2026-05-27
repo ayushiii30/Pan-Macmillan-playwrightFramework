@@ -1,7 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../pages/BasePage.js';
 import logger from '../utils/logger.js';
-import { title } from 'process';
 export class HomePage extends BasePage {
     readonly MacMlogo: Locator;
     readonly booksMenu: Locator;
@@ -16,6 +15,18 @@ export class HomePage extends BasePage {
     readonly searchInput: Locator;
     readonly searchText: Locator;
     readonly searchResults: Locator;
+    readonly promotionalBannerCta: Locator;
+    readonly bookRows: Locator;
+    readonly editorialLargeSection: Locator;
+    readonly editorialSmallSection: Locator;
+    readonly bottomFeatureSection: Locator;
+    readonly newsletterHeading: Locator;
+    readonly newsletterEmailInput: Locator;
+    readonly newsletterConsentCheckbox: Locator;
+    readonly subscribeButton: Locator;
+    readonly newsletterForm: Locator;
+    readonly newsletterSuccessMessage: Locator;
+    readonly continueBrowsingAfterSubscription: Locator;
     homepageBookSections = this.page.locator('section');
     sectionHeadings = this.page.locator(
         '[data-component="isbn-list"] h2'
@@ -36,7 +47,9 @@ export class HomePage extends BasePage {
     bookCardsSearchPage = this.page.locator('.js-search-block ul li');
 
     searchHeading = (searchText: string) =>
-        this.page.locator(`text= Your search for '${searchText}'`);
+        this.page.getByRole('heading', {
+            name: `Your search for '${searchText}'`,
+        });
 
     searchResultsContainer = this.page.locator('.js-search-results');
 
@@ -68,7 +81,37 @@ export class HomePage extends BasePage {
         this.searchInput = page.locator("//input[@id='search-input']");
         this.searchResults = page.locator('[data-component="search-results"]');
         this.searchText = page.locator("//input[@value='Search']");
+        this.promotionalBannerCta = page.locator('[data-component="banner"]');
+        this.bookRows = page.locator('[data-component="isbn-list"]');
+        this.editorialLargeSection = page.locator('#home-tertiary');
+        this.editorialSmallSection = page.locator(
+            'section[data-component="featured-articles"]:has(ul.grid)'
+        );
+        this.bottomFeatureSection = page.locator('#home-quaternary');
 
+        this.newsletterForm = page.locator('#newsletterform');
+        this.newsletterHeading = page.getByRole('heading', { name: 'Ready for your next read?' });
+        this.newsletterEmailInput = page.locator('#newsletterform input[type="email"]');
+        this.newsletterConsentCheckbox = this.newsletterForm.locator('#ci_userConsentCheckBox');
+        this.subscribeButton = this.newsletterForm.getByRole('button', { name: 'Subscribe' });
+        this.newsletterSuccessMessage = page.locator('text=Thank you for subscribing');
+        this.continueBrowsingAfterSubscription = page.getByRole('button', { name: 'Continue' });
+    }
+
+    async returnToHomepage() {
+        await this.MacMlogo.click();
+        await expect(this.MacMlogo).toBeVisible();
+        await expect(this.clickableBookLinks.first()).toBeVisible();
+        logger.info('Returned to homepage');
+    }
+
+    async getHomepageBookCards() {
+        return this.bookCardsHomepage.evaluateAll((items) =>
+            items.map((item) => ({
+                title: item.querySelector('h3')?.textContent?.trim() ?? '',
+                href: item.querySelector('a')?.getAttribute('href')?.trim() ?? '',
+            }))
+        );
     }
 
     async openHomePage() {
@@ -109,7 +152,6 @@ export class HomePage extends BasePage {
             await expect(
                 this.heroCardImages.nth(i)
             ).toBeVisible();
-
         }
     }
     async verifyHeroCardTitlesVisible() {
@@ -203,4 +245,275 @@ export class HomePage extends BasePage {
         logger.info('Verified homepage book cards structure successfully');
     }
 
+    async scrollToPromotionalBanner() {
+        await this.promotionalBannerCta.scrollIntoViewIfNeeded();
+        logger.info('Scrolled to promotional banner');
+    }
+
+    async verifyPromotionalBannerCtaVisible() {
+        await expect(this.promotionalBannerCta).toBeVisible();
+        logger.info('Verified promotional banner CTA is visible');
+    }
+
+    async verifyPromotionalBannerCtaEnabled() {
+        await expect(this.promotionalBannerCta).toBeEnabled();
+        logger.info('Verified promotional banner CTA is enabled');
+    }
+
+    async getPromotionalBannerCtaLabel() {
+        const ctaText = (await this.promotionalBannerCta.textContent())?.trim() ?? '';
+        const bannerLabel = ctaText.replace(/^click here to\s+/i, '').trim();
+        expect(bannerLabel).toBeTruthy();
+        logger.info(`Captured promotional banner CTA label: ${bannerLabel}`);
+        return bannerLabel;
+    }
+
+    async verifyPromotionalBannerCtaLabelOnHomepage(bannerLabel: string) {
+        await expect(this.promotionalBannerCta).toContainText(bannerLabel);
+        logger.info(`Verified promotional banner CTA displays "${bannerLabel}" on homepage`);
+    }
+
+    async getPromotionalBannerCtaHref() {
+        const href = await this.promotionalBannerCta.getAttribute('href');
+        expect(href).toBeTruthy();
+        logger.info(`Captured promotional banner CTA href: ${href}`);
+        return href!.trim();
+    }
+
+    async clickPromotionalBannerCta() {
+        await this.promotionalBannerCta.click();
+        logger.info('Clicked promotional banner CTA');
+    }
+
+    async verifyPromotionalBannerNavigation(
+        expectedHref: string,
+        bannerLabel: string
+    ) {
+        logger.info('Verifying promotional banner CTA navigation');
+        await expect(this.page).toHaveURL(new RegExp(expectedHref));
+        await expect(
+            this.page.getByText(bannerLabel, { exact: true }).first()
+        ).toBeVisible();
+        logger.info(
+            `Verified navigation to ${expectedHref} with banner label "${bannerLabel}"`
+        );
+    }
+
+    async verifyBookRowsVisible() {
+        await expect(this.bookRows.first()).toBeVisible();
+        await expect(this.clickableBookLinks.first()).toBeVisible();
+        logger.info('Verified homepage book rows are visible');
+    }
+
+
+    async scrollToEditorialSection() {
+        const secondBookRow = this.bookRows.nth(1);
+        await secondBookRow.scrollIntoViewIfNeeded();
+        await this.editorialLargeSection.scrollIntoViewIfNeeded();
+        logger.info('Scrolled to editorial section below second book row');
+    }
+
+    async verifyEditorialSectionLayout() {
+        await expect(this.editorialLargeSection).toBeVisible();
+        await expect(this.editorialSmallSection).toBeVisible();
+
+        const largeCards = this.editorialLargeSection.locator('ul > li');
+        const smallCards = this.editorialSmallSection.locator('ul > li');
+        await expect(largeCards).toHaveCount(2);
+        await expect(smallCards).toHaveCount(2);
+
+        const largeHeights = await largeCards.evaluateAll((items) =>
+            items.map((item) => Math.round(item.getBoundingClientRect().height))
+        );
+        const smallHeights = await smallCards.evaluateAll((items) =>
+            items.map((item) => Math.round(item.getBoundingClientRect().height))
+        );
+
+        for (const height of largeHeights) {
+            expect(height).toBeGreaterThan(350);
+        }
+        for (const height of smallHeights) {
+            expect(height).toBeLessThan(350);
+        }
+
+        await expect(
+            this.editorialLargeSection.locator('h2, h3').first()
+        ).toBeVisible();
+        await expect(
+            this.editorialSmallSection.locator('h2, h3').first()
+        ).toBeVisible();
+
+        logger.info(
+            'Verified editorial section: 4 cards (2 large, 2 small) with headings'
+        );
+    }
+
+    async getEditorialCards() {
+        return this.page
+            .locator(
+                '#home-tertiary ul > li a, section[data-component="featured-articles"]:has(ul.grid) ul > li a'
+            )
+            .evaluateAll((links) =>
+                links.map((link) => ({
+                    title:
+                        link.querySelector('h2, h3')?.textContent?.trim() ?? '',
+                    href: link.getAttribute('href')?.trim() ?? '',
+                }))
+            );
+    }
+
+    async verifyEditorialCardsNavigation() {
+        const editorialLinks = this.page.locator(
+            '#home-tertiary ul > li a, section[data-component="featured-articles"]:has(ul.grid) ul > li a'
+        );
+        const cards = await this.getEditorialCards();
+        expect(cards.length).toBe(4);
+
+        for (let i = 0; i < cards.length; i++) {
+            const { title: cardTitle, href: cardHref } = cards[i];
+            expect(cardTitle).toBeTruthy();
+            expect(cardHref).toBeTruthy();
+
+            const link = editorialLinks.nth(i);
+            await link.scrollIntoViewIfNeeded();
+            const escapedHref = cardHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            await Promise.all([
+                this.page.waitForURL(new RegExp(escapedHref)),
+                link.click({ force: true }),
+            ]);
+            logger.info(`Clicked editorial card ${i}: ${cardTitle}`);
+            await expect(this.page.getByRole('heading', { name: cardTitle }).first()).toBeVisible();
+            await this.verifyNoErrorPage();
+
+            if (i < cards.length - 1) {
+                await this.returnToHomepage();
+                await this.scrollToEditorialSection();
+            }
+        }
+        logger.info('Verified navigation for all editorial content cards');
+    }
+
+    async scrollToBottomFeatureSection() {
+        await this.bottomFeatureSection.scrollIntoViewIfNeeded();
+        logger.info('Scrolled to bottom feature cards section');
+    }
+
+    async verifyBottomFeatureCardsVisible() {
+        const featureCards = this.bottomFeatureSection.locator('ul > li');
+        await expect(featureCards).toHaveCount(2);
+        await expect(featureCards.first()).toBeVisible();
+        await expect(featureCards.nth(1)).toBeVisible();
+        logger.info('Verified bottom feature cards section is visible');
+    }
+
+    async getBottomFeatureCards() {
+        return this.bottomFeatureSection.locator('ul > li a').evaluateAll((links) =>
+            links.map((link) => ({
+                title: link.querySelector('h2, h3')?.textContent?.trim() ?? '',
+                href: link.getAttribute('href')?.trim() ?? '',
+            }))
+        );
+    }
+
+    async verifyBottomFeatureCardsNavigation() {
+        const featureLinks = this.bottomFeatureSection.locator('ul > li a');
+        const cards = await this.getBottomFeatureCards();
+        expect(cards.length).toBe(2);
+
+        for (let i = 0; i < cards.length; i++) {
+            const { title: cardTitle, href: cardHref } = cards[i];
+            expect(cardTitle).toBeTruthy();
+            expect(cardHref).toBeTruthy();
+
+            const link = featureLinks.nth(i);
+            await link.scrollIntoViewIfNeeded();
+            const escapedHref = cardHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            await Promise.all([
+                this.page.waitForURL(new RegExp(escapedHref)),
+                link.click({ force: true }),
+            ]);
+            logger.info(`Clicked bottom feature card ${i}: ${cardTitle}`);
+            await expect(this.page.getByRole('heading', { name: cardTitle }).first()).toBeVisible();
+            await this.verifyNoErrorPage();
+
+            if (i < cards.length - 1) {
+                await this.returnToHomepage();
+                await this.scrollToBottomFeatureSection();
+            }
+        }
+        logger.info('Verified navigation for all bottom feature cards');
+    }
+
+    async verifyNoErrorPage() {
+        await expect(this.page).not.toHaveURL(/404|error/i);
+        await expect(this.page.getByRole('heading', { name: /404|not found/i })).toHaveCount(0);
+        logger.info('Verified page is not an error page');
+    }
+
+    async scrollToNewsletterSection() {
+        await this.newsletterHeading.scrollIntoViewIfNeeded();
+        logger.info('Scrolled to newsletter section');
+    }
+    async verifyNewsletterSectionVisible() {
+        await expect(this.newsletterHeading).toBeVisible();
+        await expect(this.newsletterEmailInput).toBeVisible();
+        await expect(this.subscribeButton).toBeVisible();
+        logger.info('Verified newsletter section visibility');
+    }
+    async subscribeToNewsletter(email: string) {
+
+        await this.newsletterEmailInput.fill(email);
+        await this.newsletterConsentCheckbox.check();
+        await this.subscribeButton.click();
+        logger.info(`Subscribed using email: ${email}`);
+    }
+    async verifyNewsletterSubscriptionSuccess() {
+
+        await expect(this.newsletterSuccessMessage).toBeVisible();
+        await this.continueBrowsingAfterSubscription.click();
+        logger.info('Verified newsletter subscription success message');
+    }
+    async submitNewsletterWithoutEmail() {
+        await this.subscribeButton.click();
+        logger.info('Clicked Subscribe without entering email');
+    }
+    async verifyEmailRequiredValidation() {
+
+        const isValid = await this.newsletterEmailInput.evaluate(
+            (el: HTMLInputElement) => el.checkValidity()
+        );
+        expect(isValid).toBeFalsy();
+        logger.info('Verified email required validation');
+    }
+    async submitInvalidNewsletterEmail() {
+
+        await this.newsletterEmailInput.fill('abc123');
+        await this.subscribeButton.click();
+        logger.info('Submitted invalid email');
+    }
+
+    async verifyInvalidEmailValidation() {
+
+        const isValid = await this.newsletterEmailInput.evaluate(
+            (el: HTMLInputElement) => el.checkValidity()
+        );
+        expect(isValid).toBeFalsy();
+        logger.info('Verified invalid email validation');
+    }
+    async submitWithoutConsent(email: string) {
+
+        await this.newsletterEmailInput.fill(email);
+        await this.subscribeButton.click();
+        logger.info('Attempted subscription without consent');
+    }
+    async verifyConsentValidation() {
+
+        const isChecked =
+            await this.newsletterConsentCheckbox.isChecked();
+        expect(isChecked).toBeFalsy();
+        logger.info('Verified consent checkbox not selected');
+    }
 }
+
+
+

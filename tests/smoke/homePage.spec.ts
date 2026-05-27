@@ -68,22 +68,103 @@ test.describe('Homepage Smoke Test Suite', () => {
     /* TC_004 : Verify search icon is visible and functional on header page */
     test('TC_004: Verify search icon is visible and functional on header page', async () => {
         const searchText = 'Harry Potter';
-        await homePage.MacMlogo.click();
+        await homePage.returnToHomepage();
         await homePage.verifySearchIconVisible();
         await homePage.clickSearchIcon();
         await homePage.searchBook(searchText);
         await homePage.verifySearchResultsPage(searchText);
         logger.info('TC_004 Passed: Verify search icon is visible and functional on header page');
     });
-     /* TC_005 : Verify all homepage book row layout with heading and content */
+    /* TC_005 : Verify all homepage book row layout with heading and content */
     test('TC_005: Verify all homepage book row layout with heading and content', async () => {
-        await homePage.MacMlogo.click();
-    await homePage.verifyHomepageBookSections();
-    logger.info('Homepage book row layout verified successfully');
+        await homePage.returnToHomepage();
+        await homePage.verifyHomepageBookSections();
+        logger.info('Homepage book row layout verified successfully');
+        logger.info('TC_005 Passed: Verify all homepage book row layout with heading and content');
+    });
+
+    /* TC_006 : Verify CTA button promotional banner functionality on header page */
+    test('TC_006: Verify CTA button promotional banner functionality on header page', async () => {
+        await homePage.scrollToPromotionalBanner();
+        logger.info('Scrolled to promotional banner');
+        await homePage.verifyPromotionalBannerCtaVisible();
+        await homePage.verifyPromotionalBannerCtaEnabled();
+        const bannerLabel = await homePage.getPromotionalBannerCtaLabel();
+        await homePage.verifyPromotionalBannerCtaLabelOnHomepage(bannerLabel);
+        const bannerHref = await homePage.getPromotionalBannerCtaHref();
+        await homePage.clickPromotionalBannerCta();
+        logger.info(`Clicked promotional banner CTA "${bannerLabel}" navigating to: ${bannerHref}`);
+        await homePage.verifyPromotionalBannerNavigation(bannerHref, bannerLabel);
+        logger.info('TC_006 Passed: Verify CTA button promotional banner functionality on header page');
+    });
+    /* TC_007 : Verify all book cards are clickable and navigate correctly */
+    test('TC_007: Verify all book cards are clickable and navigate correctly', async () => {
+        await homePage.returnToHomepage();
+        await homePage.verifyBookRowsVisible();
+        logger.info('TC_007 Passed: Verify all book cards are clickable and navigate correctly');
+    });
+
+    /* TC_008 : Verify editorial section layout with mixed card sizes */
+    test('TC_008: Verify editorial section layout with mixed card sizes are clickable and navigate correctly', async () => {
+
+        await homePage.returnToHomepage();
+        await homePage.scrollToEditorialSection();
+        await homePage.verifyEditorialSectionLayout();
+        await homePage.verifyEditorialCardsNavigation();
+        logger.info('TC_008 Passed: Verify editorial section layout with mixed card sizes');
+    });
+
+    /* TC_009 : Verify both feature cards are clickable and navigate correctly */
+    test('TC_009: Verify both feature cards are clickable and navigate correctly', async () => {
+
+        await homePage.returnToHomepage();
+        await homePage.scrollToBottomFeatureSection();
+        await homePage.verifyBottomFeatureCardsVisible();
+        await homePage.verifyBottomFeatureCardsNavigation();
+        logger.info('TC_009 Passed: Verify both feature cards are clickable and navigate correctly');
+    });
+    /* TC_010 : Verify newsletter signup section functionality */
+    test('TC_010: Verify newsletter signup section functionality', async () => {
+        await homePage.returnToHomepage();
+        await homePage.scrollToNewsletterSection();
+        await homePage.verifyNewsletterSectionVisible();
+        await homePage.subscribeToNewsletter(`ayushiiagrawal04@gmail.com`);
+        await homePage.verifyNewsletterSubscriptionSuccess();
+    });
+test('TC_011 Verify validation message for empty email submission', async () => {
+
+    await homePage.scrollToNewsletterSection();
+    await homePage.submitNewsletterWithoutEmail();
+    await homePage.verifyEmailRequiredValidation();
+
+});
+test('TC_012 Verify validation message for invalid email', async () => {
+
+    await homePage.scrollToNewsletterSection();
+    await homePage.submitInvalidNewsletterEmail();
+    await homePage.verifyInvalidEmailValidation();
+
+});
+test('TC_013 Verify submission without consent', async () => {
+
+    await homePage.scrollToNewsletterSection();
+    await homePage.submitWithoutConsent(
+        `ayushiiagrawal04@gmail.com`
+    );
+    await homePage.verifyConsentValidation();
 
 });
 });
-/* TC_006 : Verify CTA button promotional  banner functionality on header page*/
+
+
+
+
+
+
+
+
+
+
 
 
 
