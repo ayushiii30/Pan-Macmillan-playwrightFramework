@@ -21,11 +21,12 @@ export default defineConfig({
 
   workers: 1,
 
-  reporter: [
-    ['html', {
-      open: process.env.CI ? 'never' : 'on-failure'
-    }],
-  ],
+ reporter: [
+  ['html', {
+    open: process.env.CI ? 'never' : 'on-failure'
+  }],
+  ['allure-playwright']
+],
 
   use: {
     baseURL: process.env.BASE_URL,
