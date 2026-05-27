@@ -12,10 +12,11 @@ test.describe('Homepage Smoke Test Suite', () => {
         homePage = new HomePage(page);
         await homePage.openHomePage();
     });
-    test.afterAll(async () => {
+   test.afterAll(async () => {
+    if (page) {
         await page.close();
-
-    });
+    }
+});
     /* TC_001 Verify homepage loads successfully */
 
     test('TC_001: Verify homepage loads successfully',
