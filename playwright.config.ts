@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config({
@@ -23,38 +23,32 @@ export default defineConfig({
 
   reporter: [
     ['html', {
-        open: 'always'
+      open: process.env.CI ? 'never' : 'on-failure'
     }],
   ],
 
   use: {
-
     baseURL: process.env.BASE_URL,
 
-    headless: false,
+    headless: process.env.CI ? true : false,
 
     screenshot: 'only-on-failure',
-
     video: 'retain-on-failure',
-
     trace: 'retain-on-failure',
 
     actionTimeout: 15000,
-
     navigationTimeout: 30000,
 
     ignoreHTTPSErrors: true,
 
     viewport: null,
 
-     launchOptions: {
-          slowMo: 2000,
-          args: [
-            '--start-maximized',
-            '--incognito'
-  ]
-        }
-
+    launchOptions: {
+      slowMo: process.env.CI ? 0 : 2000,
+      args: process.env.CI
+        ? []
+        : ['--start-maximized', '--incognito']
+    }
   }
 
 });
