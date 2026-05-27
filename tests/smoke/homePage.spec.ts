@@ -32,7 +32,6 @@ test.describe('Homepage Smoke Test Suite', () => {
         async () => {
             await homePage.verifyHeaderMenusVisible();
             logger.info('Verified all header menu items');
-
             await homePage.hoverOnMenu(homePage.booksMenu);
             await homePage.verifyPointerCursor(homePage.booksMenu);
             logger.info('Verified Books menu hover behavior');

@@ -132,6 +132,7 @@ export class HomePage extends BasePage {
 
     async hoverOnMenu(locator: Locator) {
         await locator.hover();
+        
     }
     async verifyPointerCursor(locator: Locator) {
         const cursorStyle = await locator.evaluate((element) => {

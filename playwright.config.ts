@@ -41,7 +41,10 @@ export default defineConfig({
 
     ignoreHTTPSErrors: true,
 
-    viewport: null,
+    
+  viewport: process.env.CI
+    ? { width: 1920, height: 1080 }
+    : null,
 
     launchOptions: {
       slowMo: process.env.CI ? 0 : 2000,
