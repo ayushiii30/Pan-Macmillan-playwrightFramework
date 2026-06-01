@@ -113,15 +113,6 @@ export class E2EPage extends BasePage {
     logger.info(`Clicking header dropdown link "${linkText}" href=${href}`);
     await Promise.all([ link.click()]);
   }
-
-//  async clickFirstBookFromCategoryListing() {
-//   const firstBook = this.page.locator('a[data-isbn]').first();
-//   await expect(firstBook).toBeVisible();
-//   await Promise.all([
-//     firstBook.click()
-//   ]);
-//   await expect(this.bookDetailsHeading).toBeVisible();
-// }
 async clickFirstBookFromCategoryListing() {
   const firstBook = this.page.locator('a[data-isbn]').first();
   await expect(firstBook).toBeVisible();
@@ -133,11 +124,6 @@ async clickFirstBookFromCategoryListing() {
     await this.formatDropdownButton.click();
   }
 
-// formatOption(optionName: string) {
-//   return this.page.locator('a[role="menuitem"]', {
-//     hasText: new RegExp(optionName, 'i')
-//   });
-// }
 formatOption(optionName: string) {
   return this.formatDropdownButton
     .locator('..')
@@ -164,7 +150,6 @@ async expectFormatOptionsVisible(formatOptions: string[]) {
     const link = this.page.getByRole('link', { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }).first();
     await expect(link).toBeVisible();
     await Promise.all( [link.click()]);
-    // Article pages should have an h1
     await expect(this.page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   }
 }
