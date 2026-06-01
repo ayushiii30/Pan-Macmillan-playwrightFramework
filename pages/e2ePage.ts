@@ -114,8 +114,9 @@ export class E2EPage extends BasePage {
 
   async clickFirstBookFromCategoryListing() {
     const firstBook = this.page.locator('a[data-isbn]').first();
-    await expect(firstBook).toBeVisible();
-    await firstBook.click({ timeout: 15000 });
+     await firstBook.scrollIntoViewIfNeeded();
+     await expect(firstBook).toBeVisible();
+     await firstBook.click();
     await expect(this.bookDetailsHeading).toBeVisible();
   }
   async openFormatDropdown() {
