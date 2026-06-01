@@ -130,12 +130,13 @@ export class E2EPage extends BasePage {
     });
   }
 
-  async expectFormatOptionsVisible(formatOptions: string[]) {
-    for (const opt of formatOptions) {
-      const locator = this.formatOption(opt);
-      await expect(locator).toBeVisible();
-    }
+ async expectFormatOptionsVisible(formatOptions: string[]) {
+  await expect(this.page.locator('a[role="menuitem"]').first()).toBeVisible();
+  for (const opt of formatOptions) {
+    const locator = this.formatOption(opt);
+    await expect(locator).toBeVisible();
   }
+}
 
   async selectFormat(optionName: string) {
     const opt = this.formatOption(optionName);
