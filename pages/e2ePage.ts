@@ -50,7 +50,6 @@ export class E2EPage extends BasePage {
     const href = (await this.homepageBookCards.nth(index).getAttribute('href')) ?? '';
     logger.info(`Clicking homepage book card ${index} href=${href}`);
     await Promise.all([
-      this.page.waitForLoadState('domcontentloaded'),
       this.homepageBookCards.nth(index).click(),
     ]);
     await expect(this.bookDetailsHeading).toBeVisible();
@@ -110,14 +109,13 @@ export class E2EPage extends BasePage {
     await expect(link).toBeVisible();
     const href = (await link.getAttribute('href')) ?? '';
     logger.info(`Clicking header dropdown link "${linkText}" href=${href}`);
-    await Promise.all([this.page.waitForLoadState('domcontentloaded'), link.click()]);
+    await Promise.all([ link.click()]);
   }
 
  async clickFirstBookFromCategoryListing() {
   const firstBook = this.page.locator('a[data-isbn]').first();
   await expect(firstBook).toBeVisible();
   await Promise.all([
-    this.page.waitForLoadState('domcontentloaded'),
     firstBook.click()
   ]);
   await expect(this.bookDetailsHeading).toBeVisible();
@@ -150,7 +148,7 @@ async expectFormatOptionsVisible(formatOptions: string[]) {
   async clickArticleByTitle(title: string) {
     const link = this.page.getByRole('link', { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }).first();
     await expect(link).toBeVisible();
-    await Promise.all([this.page.waitForLoadState('domcontentloaded'), link.click()]);
+    await Promise.all( [link.click()]);
     // Article pages should have an h1
     await expect(this.page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   }

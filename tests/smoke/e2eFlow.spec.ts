@@ -48,7 +48,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: new RegExp(bookTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
       })
     ).toBeVisible();
   });

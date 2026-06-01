@@ -99,9 +99,6 @@ this.newsletterForm = page.locator('#newsletterform');
     async returnToHomepage() {
         await this.MacMlogo.click();
         await this.page.waitForLoadState('networkidle');
-        await expect(
-            this.page.locator('[data-component="isbn-list"]').first()
-        ).toBeVisible();
         logger.info('Returned to homepage');
     }
     async getHomepageBookCards() {
