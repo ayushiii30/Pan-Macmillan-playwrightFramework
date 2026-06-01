@@ -19,7 +19,7 @@ test.describe('Homepage Smoke Test Suite', () => {
 });
     /* TC_001 Verify homepage loads successfully */
 
-    test('TC_001: Verify homepage loads successfully',
+    test('TC_001: Verify homepage loads successfully @smoke @p0',
         async () => {
             await homePage.verifyLogoVisible();
             logger.info('Verified logo is visible on homepage');
@@ -27,8 +27,7 @@ test.describe('Homepage Smoke Test Suite', () => {
         });
 
     /* TC_002  Verify header page and hover behavior on all header menu items*/
-
-    test('TC_002: Verify header page and hover behavior on all header menu items',
+    test('TC_002: Verify header page and hover behavior on all header menu items @smoke @p0',
         async () => {
             await homePage.verifyHeaderMenusVisible();
             logger.info('Verified all header menu items');
@@ -49,7 +48,7 @@ test.describe('Homepage Smoke Test Suite', () => {
         });
 
     /* TC_003 : Verify top hero cards layout and behavior */
-    test('TC_003: Verify top hero cards layout and behavior', async () => {
+    test('TC_003: Verify top hero cards layout and behavior @smoke @p0 ', async () => {
 
         await homePage.verifyHeroCardsCount();
         logger.info('Verified hero cards count');
@@ -66,7 +65,7 @@ test.describe('Homepage Smoke Test Suite', () => {
         logger.info('TC_003 Passed: Verify top hero cards layout and behavior');
     });
     /* TC_004 : Verify search icon is visible and functional on header page */
-    test('TC_004: Verify search icon is visible and functional on header page', async () => {
+    test('TC_004: Verify search icon is visible and functional on header page @smoke @p0', async () => {
         const searchText = 'Harry Potter';
         await homePage.returnToHomepage();
         await homePage.verifySearchIconVisible();
@@ -76,7 +75,7 @@ test.describe('Homepage Smoke Test Suite', () => {
         logger.info('TC_004 Passed: Verify search icon is visible and functional on header page');
     });
     /* TC_005 : Verify all homepage book row layout with heading and content */
-    test('TC_005: Verify all homepage book row layout with heading and content', async () => {
+    test('TC_005: Verify all homepage book row layout with heading and content @regression @p1', async () => {
         await homePage.returnToHomepage();
         await homePage.verifyHomepageBookSections();
         logger.info('Homepage book row layout verified successfully');
@@ -84,7 +83,7 @@ test.describe('Homepage Smoke Test Suite', () => {
     });
 
     /* TC_006 : Verify CTA button promotional banner functionality on header page */
-    test('TC_006: Verify CTA button promotional banner functionality on header page', async () => {
+    test('TC_006: Verify CTA button promotional banner functionality on header page @regression @p1', async () => {
         await homePage.scrollToPromotionalBanner();
         logger.info('Scrolled to promotional banner');
         await homePage.verifyPromotionalBannerCtaVisible();
@@ -98,14 +97,14 @@ test.describe('Homepage Smoke Test Suite', () => {
         logger.info('TC_006 Passed: Verify CTA button promotional banner functionality on header page');
     });
     /* TC_007 : Verify all book cards are clickable and navigate correctly */
-    test('TC_007: Verify all book cards are clickable and navigate correctly', async () => {
+    test('TC_007: Verify all book cards are clickable and navigate correctly @regression @p1', async () => {
         await homePage.returnToHomepage();
         await homePage.verifyBookRowsVisible();
         logger.info('TC_007 Passed: Verify all book cards are clickable and navigate correctly');
     });
 
     /* TC_008 : Verify editorial section layout with mixed card sizes */
-    test('TC_008: Verify editorial section layout with mixed card sizes are clickable and navigate correctly', async () => {
+    test('TC_008: Verify editorial section layout with mixed card sizes are clickable and navigate correctly @regression @p1', async () => {
 
         await homePage.returnToHomepage();
         await homePage.scrollToEditorialSection();
@@ -115,7 +114,7 @@ test.describe('Homepage Smoke Test Suite', () => {
     });
 
     /* TC_009 : Verify both feature cards are clickable and navigate correctly */
-    test('TC_009: Verify both feature cards are clickable and navigate correctly', async () => {
+    test('TC_009: Verify both feature cards are clickable and navigate correctly @regression @p1', async () => {
 
         await homePage.returnToHomepage();
         await homePage.scrollToBottomFeatureSection();
@@ -124,35 +123,30 @@ test.describe('Homepage Smoke Test Suite', () => {
         logger.info('TC_009 Passed: Verify both feature cards are clickable and navigate correctly');
     });
     /* TC_010 : Verify newsletter signup section functionality */
-    test('TC_010: Verify newsletter signup section functionality', async () => {
+    test('TC_010: Verify newsletter signup section functionality @smoke @p0', async () => {
         await homePage.returnToHomepage();
         await homePage.scrollToNewsletterSection();
         await homePage.verifyNewsletterSectionVisible();
         await homePage.subscribeToNewsletter(`ayushiiagrawal04@gmail.com`);
         await homePage.verifyNewsletterSubscriptionSuccess();
     });
-test('TC_011 Verify validation message for empty email submission', async () => {
+test('TC_011 Verify validation message for empty email submission @regression @p1', async () => {
 
     await homePage.scrollToNewsletterSection();
     await homePage.submitNewsletterWithoutEmail();
     await homePage.verifyEmailRequiredValidation();
-
 });
-test('TC_012 Verify validation message for invalid email', async () => {
+test('TC_012 Verify validation message for invalid email @regression @p1', async () => {
 
     await homePage.scrollToNewsletterSection();
     await homePage.submitInvalidNewsletterEmail();
     await homePage.verifyInvalidEmailValidation();
-
 });
-test('TC_013 Verify submission without consent', async () => {
+test('TC_013 Verify submission without consent @regression @p1', async () => {
 
     await homePage.scrollToNewsletterSection();
-    await homePage.submitWithoutConsent(
-        `ayushiiagrawal04@gmail.com`
-    );
+    await homePage.submitWithoutConsent(`ayushiiagrawal04@gmail.com`);
     await homePage.verifyConsentValidation();
-
 });
 });
 

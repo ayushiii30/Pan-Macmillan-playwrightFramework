@@ -41,8 +41,6 @@ export default defineConfig({
     navigationTimeout: 30000,
 
     ignoreHTTPSErrors: true,
-
-    
   viewport: process.env.CI
     ? { width: 1920, height: 1080 }
     : null,

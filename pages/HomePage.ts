@@ -24,9 +24,9 @@ export class HomePage extends BasePage {
     readonly newsletterEmailInput: Locator;
     readonly newsletterConsentCheckbox: Locator;
     readonly subscribeButton: Locator;
-    readonly newsletterForm: Locator;
+    readonly newsletterForm:Locator;
     readonly newsletterSuccessMessage: Locator;
-    readonly continueBrowsingAfterSubscription: Locator;
+    readonly continueBrowsingAfterSubscription:Locator;
     homepageBookSections = this.page.locator('section');
     sectionHeadings = this.page.locator(
         '[data-component="isbn-list"] h2'
@@ -47,9 +47,7 @@ export class HomePage extends BasePage {
     bookCardsSearchPage = this.page.locator('.js-search-block ul li');
 
     searchHeading = (searchText: string) =>
-        this.page.getByRole('heading', {
-            name: `Your search for '${searchText}'`,
-        });
+        this.page.locator(`text= Your search for '${searchText}'`);
 
     searchResultsContainer = this.page.locator('.js-search-results');
 
@@ -88,30 +86,24 @@ export class HomePage extends BasePage {
             'section[data-component="featured-articles"]:has(ul.grid)'
         );
         this.bottomFeatureSection = page.locator('#home-quaternary');
-
-        this.newsletterForm = page.locator('#newsletterform');
+   
+this.newsletterForm = page.locator('#newsletterform');
         this.newsletterHeading = page.getByRole('heading', { name: 'Ready for your next read?' });
-        this.newsletterEmailInput = page.locator('#newsletterform input[type="email"]');
-        this.newsletterConsentCheckbox = this.newsletterForm.locator('#ci_userConsentCheckBox');
-        this.subscribeButton = this.newsletterForm.getByRole('button', { name: 'Subscribe' });
+       this.newsletterEmailInput = page.locator('#newsletterform input[type="email"]');
+     this.newsletterConsentCheckbox =this.newsletterForm.locator('#ci_userConsentCheckBox');
+     this.subscribeButton =this.newsletterForm.getByRole('button', { name: 'Subscribe'});
         this.newsletterSuccessMessage = page.locator('text=Thank you for subscribing');
         this.continueBrowsingAfterSubscription = page.getByRole('button', { name: 'Continue' });
     }
 
-    // async returnToHomepage() {
-    //     await this.MacMlogo.click();
-    //     await expect(this.MacMlogo).toBeVisible();
-    //     await expect(this.clickableBookLinks.first()).toBeVisible();
-    //     logger.info('Returned to homepage');
-    // }
-async returnToHomepage() {
-    await this.MacMlogo.click();
-    await this.page.waitForLoadState('networkidle');
-    await expect(
-        this.page.locator('[data-component="isbn-list"]').first()
-    ).toBeVisible();
-    logger.info('Returned to homepage');
-}
+    async returnToHomepage() {
+        await this.MacMlogo.click();
+        await this.page.waitForLoadState('networkidle');
+        await expect(
+            this.page.locator('[data-component="isbn-list"]').first()
+        ).toBeVisible();
+        logger.info('Returned to homepage');
+    }
     async getHomepageBookCards() {
         return this.bookCardsHomepage.evaluateAll((items) =>
             items.map((item) => ({
@@ -139,7 +131,7 @@ async returnToHomepage() {
 
     async hoverOnMenu(locator: Locator) {
         await locator.hover();
-        
+
     }
     async verifyPointerCursor(locator: Locator) {
         const cursorStyle = await locator.evaluate((element) => {
@@ -324,26 +316,22 @@ async returnToHomepage() {
     async verifyEditorialSectionLayout() {
         await expect(this.editorialLargeSection).toBeVisible();
         await expect(this.editorialSmallSection).toBeVisible();
-
         const largeCards = this.editorialLargeSection.locator('ul > li');
         const smallCards = this.editorialSmallSection.locator('ul > li');
         await expect(largeCards).toHaveCount(2);
         await expect(smallCards).toHaveCount(2);
-
         const largeHeights = await largeCards.evaluateAll((items) =>
             items.map((item) => Math.round(item.getBoundingClientRect().height))
         );
         const smallHeights = await smallCards.evaluateAll((items) =>
             items.map((item) => Math.round(item.getBoundingClientRect().height))
         );
-
         for (const height of largeHeights) {
             expect(height).toBeGreaterThan(350);
         }
         for (const height of smallHeights) {
             expect(height).toBeLessThan(350);
         }
-
         await expect(
             this.editorialLargeSection.locator('h2, h3').first()
         ).toBeVisible();
@@ -356,33 +344,21 @@ async returnToHomepage() {
         );
     }
 
-    async getEditorialCards() {
-        return this.page
-            .locator(
-                '#home-tertiary ul > li a, section[data-component="featured-articles"]:has(ul.grid) ul > li a'
-            )
-            .evaluateAll((links) =>
-                links.map((link) => ({
-                    title:
-                        link.querySelector('h2, h3')?.textContent?.trim() ?? '',
-                    href: link.getAttribute('href')?.trim() ?? '',
-                }))
-            );
-    }
-
     async verifyEditorialCardsNavigation() {
         const editorialLinks = this.page.locator(
             '#home-tertiary ul > li a, section[data-component="featured-articles"]:has(ul.grid) ul > li a'
         );
-        const cards = await this.getEditorialCards();
-        expect(cards.length).toBe(4);
+        const cardCount = await editorialLinks.count();
+        expect(cardCount).toBe(4);
 
-        for (let i = 0; i < cards.length; i++) {
-            const { title: cardTitle, href: cardHref } = cards[i];
+        for (let i = 0; i < cardCount; i++) {
+            const link = editorialLinks.nth(i);
+            const cardTitle =
+                (await link.locator('h2, h3').first().textContent())?.trim() ?? '';
+            const cardHref = (await link.getAttribute('href'))?.trim() ?? '';
             expect(cardTitle).toBeTruthy();
             expect(cardHref).toBeTruthy();
 
-            const link = editorialLinks.nth(i);
             await link.scrollIntoViewIfNeeded();
             const escapedHref = cardHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             await Promise.all([
@@ -393,7 +369,7 @@ async returnToHomepage() {
             await expect(this.page.getByRole('heading', { name: cardTitle }).first()).toBeVisible();
             await this.verifyNoErrorPage();
 
-            if (i < cards.length - 1) {
+            if (i < cardCount - 1) {
                 await this.returnToHomepage();
                 await this.scrollToEditorialSection();
             }
@@ -414,26 +390,19 @@ async returnToHomepage() {
         logger.info('Verified bottom feature cards section is visible');
     }
 
-    async getBottomFeatureCards() {
-        return this.bottomFeatureSection.locator('ul > li a').evaluateAll((links) =>
-            links.map((link) => ({
-                title: link.querySelector('h2, h3')?.textContent?.trim() ?? '',
-                href: link.getAttribute('href')?.trim() ?? '',
-            }))
-        );
-    }
-
     async verifyBottomFeatureCardsNavigation() {
         const featureLinks = this.bottomFeatureSection.locator('ul > li a');
-        const cards = await this.getBottomFeatureCards();
-        expect(cards.length).toBe(2);
+        const cardCount = await featureLinks.count();
+        expect(cardCount).toBe(2);
 
-        for (let i = 0; i < cards.length; i++) {
-            const { title: cardTitle, href: cardHref } = cards[i];
+        for (let i = 0; i < cardCount; i++) {
+            const link = featureLinks.nth(i);
+            const cardTitle =
+                (await link.locator('h2, h3').first().textContent())?.trim() ?? '';
+            const cardHref = (await link.getAttribute('href'))?.trim() ?? '';
             expect(cardTitle).toBeTruthy();
             expect(cardHref).toBeTruthy();
 
-            const link = featureLinks.nth(i);
             await link.scrollIntoViewIfNeeded();
             const escapedHref = cardHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             await Promise.all([
@@ -444,7 +413,7 @@ async returnToHomepage() {
             await expect(this.page.getByRole('heading', { name: cardTitle }).first()).toBeVisible();
             await this.verifyNoErrorPage();
 
-            if (i < cards.length - 1) {
+            if (i < cardCount - 1) {
                 await this.returnToHomepage();
                 await this.scrollToBottomFeatureSection();
             }
@@ -459,68 +428,68 @@ async returnToHomepage() {
     }
 
     async scrollToNewsletterSection() {
-        await this.newsletterHeading.scrollIntoViewIfNeeded();
-        logger.info('Scrolled to newsletter section');
-    }
-    async verifyNewsletterSectionVisible() {
-        await expect(this.newsletterHeading).toBeVisible();
-        await expect(this.newsletterEmailInput).toBeVisible();
-        await expect(this.subscribeButton).toBeVisible();
-        logger.info('Verified newsletter section visibility');
-    }
-    async subscribeToNewsletter(email: string) {
+    await this.newsletterHeading.scrollIntoViewIfNeeded();
+    logger.info('Scrolled to newsletter section');
+}
+async verifyNewsletterSectionVisible() {
+    await expect(this.newsletterHeading).toBeVisible();
+    await expect(this.newsletterEmailInput).toBeVisible();
+    await expect(this.subscribeButton).toBeVisible();
+    logger.info('Verified newsletter section visibility');
+}
+async subscribeToNewsletter(email: string) {
 
-        await this.newsletterEmailInput.fill(email);
-        await this.newsletterConsentCheckbox.check();
-        await this.subscribeButton.click();
-        logger.info(`Subscribed using email: ${email}`);
-    }
-    async verifyNewsletterSubscriptionSuccess() {
+    await this.newsletterEmailInput.fill(email);
+    await this.newsletterConsentCheckbox.check();
+    await this.subscribeButton.click();
+    logger.info(`Subscribed using email: ${email}`);
+}
+async verifyNewsletterSubscriptionSuccess() {
 
-        await expect(this.newsletterSuccessMessage).toBeVisible();
-        await this.continueBrowsingAfterSubscription.click();
-        logger.info('Verified newsletter subscription success message');
-    }
-    async submitNewsletterWithoutEmail() {
-        await this.subscribeButton.click();
-        logger.info('Clicked Subscribe without entering email');
-    }
-    async verifyEmailRequiredValidation() {
+    await expect(this.newsletterSuccessMessage).toBeVisible();
+    await this.continueBrowsingAfterSubscription.click();
+    logger.info('Verified newsletter subscription success message');
+}
+async submitNewsletterWithoutEmail() {
+    await this.subscribeButton.click();
+    logger.info('Clicked Subscribe without entering email');
+}
+async verifyEmailRequiredValidation() {
 
-        const isValid = await this.newsletterEmailInput.evaluate(
-            (el: HTMLInputElement) => el.checkValidity()
-        );
-        expect(isValid).toBeFalsy();
-        logger.info('Verified email required validation');
-    }
-    async submitInvalidNewsletterEmail() {
+    const isValid = await this.newsletterEmailInput.evaluate(
+        (el: HTMLInputElement) => el.checkValidity()
+    );
+    expect(isValid).toBeFalsy();
+    logger.info('Verified email required validation');
+}
+async submitInvalidNewsletterEmail() {
 
-        await this.newsletterEmailInput.fill('abc123');
-        await this.subscribeButton.click();
-        logger.info('Submitted invalid email');
-    }
+    await this.newsletterEmailInput.fill('abc123');
+    await this.subscribeButton.click();
+    logger.info('Submitted invalid email');
+}
 
-    async verifyInvalidEmailValidation() {
+async verifyInvalidEmailValidation() {
 
-        const isValid = await this.newsletterEmailInput.evaluate(
-            (el: HTMLInputElement) => el.checkValidity()
-        );
-        expect(isValid).toBeFalsy();
-        logger.info('Verified invalid email validation');
-    }
-    async submitWithoutConsent(email: string) {
+    const isValid = await this.newsletterEmailInput.evaluate(
+        (el: HTMLInputElement) => el.checkValidity()
+    );
+    expect(isValid).toBeFalsy();
+    logger.info('Verified invalid email validation');
+}
+async submitWithoutConsent(email: string) {
 
-        await this.newsletterEmailInput.fill(email);
-        await this.subscribeButton.click();
-        logger.info('Attempted subscription without consent');
-    }
-    async verifyConsentValidation() {
+    await this.newsletterEmailInput.fill(email);
+    await this.subscribeButton.click();
+    logger.info('Attempted subscription without consent');
+}
+async verifyConsentValidation() {
 
-        const isChecked =
-            await this.newsletterConsentCheckbox.isChecked();
-        expect(isChecked).toBeFalsy();
-        logger.info('Verified consent checkbox not selected');
-    }
+    const isChecked =
+        await this.newsletterConsentCheckbox.isChecked();
+    expect(isChecked).toBeFalsy();
+    logger.info('Verified consent checkbox not selected');
+}
 }
 
 
