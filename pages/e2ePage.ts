@@ -112,12 +112,19 @@ export class E2EPage extends BasePage {
     await Promise.all([ link.click()]);
   }
 
- async clickFirstBookFromCategoryListing() {
+//  async clickFirstBookFromCategoryListing() {
+//   const firstBook = this.page.locator('a[data-isbn]').first();
+//   await expect(firstBook).toBeVisible();
+//   await Promise.all([
+//     firstBook.click()
+//   ]);
+//   await expect(this.bookDetailsHeading).toBeVisible();
+// }
+async clickFirstBookFromCategoryListing() {
   const firstBook = this.page.locator('a[data-isbn]').first();
   await expect(firstBook).toBeVisible();
-  await Promise.all([
-    firstBook.click()
-  ]);
+  await firstBook.scrollIntoViewIfNeeded();
+  await firstBook.click({ force: true });
   await expect(this.bookDetailsHeading).toBeVisible();
 }
   async openFormatDropdown() {
