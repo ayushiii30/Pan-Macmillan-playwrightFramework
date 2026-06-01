@@ -145,6 +145,8 @@ formatOption(optionName: string) {
     .filter({ hasText: new RegExp(optionName, 'i') });
 }
 async expectFormatOptionsVisible(formatOptions: string[]) {
+  await expect(this.formatDropdownButton).toBeVisible();
+    await this.formatDropdownButton.click();
   for (const opt of formatOptions) {
     const locator = this.formatOption(opt);
     await expect(locator).toBeVisible();
