@@ -97,7 +97,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_005: Navigate to Children category via Books dropdown @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.openBooksMegaMenu();
-
     const childrenCategories = [
       'Books for Babies and Toddlers',
       'Books for Ages 3 to 5',
@@ -106,7 +105,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
       "Children's Classics",
       "Children's Poems",
     ];
-
     await e2ePage.clickHeaderDropdownLinkByText(childrenCategories[0]);
     await e2ePage.clickFirstBookFromCategoryListing();
   });

@@ -32,10 +32,10 @@ export class E2EPage extends BasePage {
       .getByRole('button', { name: /buy the book|pre[-\s]?order now/i })
       .first();
 
-   
+
     this.buyDropdownPanel = this.buyDropdownButton.locator('xpath=ancestor::*[self::div or self::section][1]');
 
-    
+
     this.formatDropdownButton = page
       .getByRole('button', { name: /format|hardback|paperback|ebook|e-book|audiobook/i })
       .first();
@@ -65,12 +65,12 @@ export class E2EPage extends BasePage {
     await expect(this.buyDropdownButton).toBeVisible();
     await this.buyDropdownButton.click();
   }
- purchasePlatformLink(platformName: string) {
-  return this.page.locator(
-    `[role="menuitem"]`,
-    { hasText: platformName }
-  ).first();
-}
+  purchasePlatformLink(platformName: string) {
+    return this.page.locator(
+      `[role="menuitem"]`,
+      { hasText: platformName }
+    ).first();
+  }
 
   async expectPurchasePlatformsVisible(platformNames: string[]) {
     for (const platform of platformNames) {
@@ -109,46 +109,46 @@ export class E2EPage extends BasePage {
     await expect(link).toBeVisible();
     const href = (await link.getAttribute('href')) ?? '';
     logger.info(`Clicking header dropdown link "${linkText}" href=${href}`);
-    await Promise.all([ link.click()]);
+    await Promise.all([link.click()]);
   }
 
- async clickFirstBookFromCategoryListing() {
-  const firstBook = this.page.locator('a[data-isbn]').first();
-  await expect(firstBook).toBeVisible();
-  await Promise.all([
-    firstBook.click()
-  ]);
-  await expect(this.bookDetailsHeading).toBeVisible();
-}
+  async clickFirstBookFromCategoryListing() {
+    const firstBook = this.page.locator('a[data-isbn]').first();
+    await expect(firstBook).toBeVisible();
+    await firstBook.click({ timeout: 15000 });
+    await expect(this.bookDetailsHeading).toBeVisible();
+  }
   async openFormatDropdown() {
     await expect(this.formatDropdownButton).toBeVisible();
     await this.formatDropdownButton.click();
   }
 
-formatOption(optionName: string) {
-  return this.page.locator('a[role="menuitem"]', {
-    hasText: new RegExp(optionName, 'i')
-  });
-}
-
-async expectFormatOptionsVisible(formatOptions: string[]) {
-  for (const opt of formatOptions) {
-    const locator = this.formatOption(opt);
-    await expect(locator).toBeVisible();
+  formatOption(optionName: string) {
+    return this.page.locator('a[role="menuitem"]', {
+      hasText: new RegExp(optionName, 'i')
+    });
   }
-}
+
+  async expectFormatOptionsVisible(formatOptions: string[]) {
+    for (const opt of formatOptions) {
+      const locator = this.formatOption(opt);
+      await expect(locator).toBeVisible();
+    }
+  }
 
   async selectFormat(optionName: string) {
-  const opt = this.formatOption(optionName);
-  await expect(opt).toBeVisible();
-  await opt.click();
-  await expect(this.bookDetailsHeading).toBeVisible();
-}
+    const opt = this.formatOption(optionName);
+    await expect(this.formatDropdownButton).toBeVisible();
+    await this.formatDropdownButton.click();
+    await expect(opt).toBeVisible();
+    await opt.click();
+    await expect(this.bookDetailsHeading).toBeVisible();
+  }
 
   async clickArticleByTitle(title: string) {
     const link = this.page.getByRole('link', { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }).first();
     await expect(link).toBeVisible();
-    await Promise.all( [link.click()]);
+    await Promise.all([link.click()]);
     // Article pages should have an h1
     await expect(this.page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   }
