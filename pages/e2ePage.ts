@@ -96,7 +96,6 @@ export class E2EPage extends BasePage {
   }
   async openBooksMegaMenu() {
     await this.booksMenu.hover();
-     await this.booksMenu.scrollIntoViewIfNeeded();
     await expect(this.page.getByText(/fiction|non fiction|children|young adult|audiobooks/i).first()).toBeVisible();
   }
 
