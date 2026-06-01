@@ -32,6 +32,7 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
 
     headless: process.env.CI ? true : false,
+    // headless: true,
 
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -41,10 +42,10 @@ export default defineConfig({
     navigationTimeout: 30000,
 
     ignoreHTTPSErrors: true,
-  viewport: process.env.CI
-    ? { width: 1920, height: 1080 }
-    : null,
-
+  // viewport: process.env.CI
+  //   ? { width: 1920, height: 1080 }
+  //   : null,
+viewport: { width: 1440, height: 900 },
     launchOptions: {
       slowMo: process.env.CI ? 0 : 2000,
       args: process.env.CI
