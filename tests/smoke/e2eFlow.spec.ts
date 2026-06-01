@@ -55,7 +55,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_002: Verify user can view/select format options @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.clickAnyHomepageBookCard(0);
-    await e2ePage.openFormatDropdown();
     const formatOptions = ['Ebook', 'Audiobook'];
     await e2ePage.expectFormatOptionsVisible(formatOptions);
     await e2ePage.selectFormat('Ebook');
