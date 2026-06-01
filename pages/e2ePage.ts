@@ -125,7 +125,6 @@ export class E2EPage extends BasePage {
 async clickFirstBookFromCategoryListing() {
   const firstBook = this.page.locator('a[data-isbn]').first();
   await expect(firstBook).toBeVisible();
-  await firstBook.scrollIntoViewIfNeeded();
   await firstBook.click({ force: true });
   await expect(this.bookDetailsHeading).toBeVisible();
 }
@@ -134,12 +133,17 @@ async clickFirstBookFromCategoryListing() {
     await this.formatDropdownButton.click();
   }
 
+// formatOption(optionName: string) {
+//   return this.page.locator('a[role="menuitem"]', {
+//     hasText: new RegExp(optionName, 'i')
+//   });
+// }
 formatOption(optionName: string) {
-  return this.page.locator('a[role="menuitem"]', {
-    hasText: new RegExp(optionName, 'i')
-  });
+  return this.formatDropdownButton
+    .locator('..')
+    .locator('a[role="menuitem"]')
+    .filter({ hasText: new RegExp(optionName, 'i') });
 }
-
 async expectFormatOptionsVisible(formatOptions: string[]) {
   for (const opt of formatOptions) {
     const locator = this.formatOption(opt);
