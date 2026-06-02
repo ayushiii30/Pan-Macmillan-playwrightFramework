@@ -46,8 +46,11 @@ export class HomePage extends BasePage {
     clickableBookLinks = this.bookCardsHomepage.locator('a');
     bookCardsSearchPage = this.page.locator('.js-search-block ul li');
 
-    searchHeading = (searchText: string) =>
-        this.page.locator(`text= Your search for '${searchText}'`);
+    searchHeading(searchText: string) {
+    return this.page.getByRole('heading', {
+        name: `Your search for '${searchText}'`
+    });
+}
 
     searchResultsContainer = this.page.locator('.js-search-results');
 
