@@ -37,7 +37,7 @@ export class E2EPage extends BasePage {
 
     
     this.formatDropdownButton = page
-      .getByRole('button', { name: /format|hardback|paperback|ebook|e-book|audiobook/i })
+      .getByRole('button', { name: /Hardback|Paperback|Ebook|Audiobook/i })
       .first();
   }
   async openHomePage() {
