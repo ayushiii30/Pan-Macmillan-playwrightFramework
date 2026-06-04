@@ -124,17 +124,11 @@ async clickFirstBookFromCategoryListing() {
   }
 async selectEbookIfAvailable() {
   await this.formatDropdownButton.click();
-
-  const ebook = this.formatOption('Ebook');
-
-  const isVisible = await ebook.first().isVisible().catch(() => false);
-
-  if (isVisible) {
-    await ebook.first().click();
-    console.log('Ebook clicked');
-  } else {
-    console.log('Ebook option not found, skipping');
-  }
+  const ebook = this.page.getByRole('menuitem', {
+    name: /Ebook/i
+  });
+  await ebook.waitFor({ state: 'visible' });
+  await ebook.click();
 }
 formatOption(optionName: string) {
   return this.page.getByRole('menuitem', {
