@@ -15,18 +15,18 @@ export default defineConfig({
     timeout: 10000
   },
 
-  fullyParallel: false,
+
 
   retries: 0,
+  workers: process.env.CI ? 2 : undefined,
+  fullyParallel: true,
 
-  workers: 1,
-
- reporter: [
-  ['html', {
-    open: process.env.CI ? 'never' : 'on-failure'
-  }],
-  ['allure-playwright']
-],
+  reporter: [
+    ['html', {
+      open: process.env.CI ? 'never' : 'on-failure'
+    }],
+    ['allure-playwright']
+  ],
 
   use: {
     baseURL: process.env.BASE_URL,
@@ -42,15 +42,14 @@ export default defineConfig({
     navigationTimeout: 30000,
 
     ignoreHTTPSErrors: true,
-  // viewport: process.env.CI
-  //   ? { width: 1920, height: 1080 }
-  //   : null,
-viewport: { width: 1440, height: 900 },
+    viewport: process.env.CI
+      ? { width: 1920, height: 1080 }
+      : { width: 1440, height: 900 },
     launchOptions: {
-      slowMo: process.env.CI ? 0 : 2000,
+      slowMo: process.env.CI ? 0 : 200,
       args: process.env.CI
         ? []
-        : ['--start-maximized', '--incognito']
+        : ['--start-maximized']
     }
   }
 
