@@ -21,8 +21,12 @@ export class E2EPage extends BasePage {
 
     this.header = page.locator('header');
     this.logo = page.locator('img.header-logo');
-    this.booksMenu = page.getByRole('link', { name: 'Books', exact: true });
-    this.articlesMenu = page.getByRole('link', { name: 'Articles', exact: true });
+    this.booksMenu = page
+  .getByLabel('Open Books menu')
+  .getByRole('link', { name: 'Books' });
+   this.articlesMenu = page
+  .getByLabel('Open Articles menu')
+  .getByRole('link', { name: 'Articles' });
 
     this.homepageBookCards = page.locator('[data-component="isbn-list"] ul li a');
 
@@ -100,7 +104,7 @@ export class E2EPage extends BasePage {
   }
 
   async openArticlesMegaMenu() {
-     await this.booksMenu.scrollIntoViewIfNeeded();
+    //  await this.booksMenu.scrollIntoViewIfNeeded();
     await this.articlesMenu.hover();
     await expect(this.page.getByText(/explore articles by genre|latest|don'?t miss/i).first()).toBeVisible();
   }
