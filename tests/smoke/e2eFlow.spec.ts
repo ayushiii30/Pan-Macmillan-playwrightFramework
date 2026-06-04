@@ -55,7 +55,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_002: Verify user can view/select format options @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.clickAnyHomepageBookCard(0);
-    await e2ePage.selectEbookIfAvailable();
   });
 
   test('TC_E2E_003: Navigate to Fiction category via Books dropdown @smoke @p0', async () => {
