@@ -124,10 +124,9 @@ async clickFirstBookFromCategoryListing() {
   }
 
 formatOption(optionName: string) {
-  return this.formatDropdownButton
-    .locator('..')
-    .locator('a[role="menuitem"]')
-    .filter({ hasText: new RegExp(optionName, 'i') });
+  return this.page.getByRole('menuitem', {
+    name: new RegExp(optionName, 'i')
+  });
 }
 async expectFormatOptionsVisible(formatOptions: string[]) {
   await expect(this.formatDropdownButton).toBeVisible();
