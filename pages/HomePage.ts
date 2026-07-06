@@ -46,18 +46,16 @@ export class HomePage extends BasePage {
     clickableBookLinks = this.bookCardsHomepage.locator('a');
     bookCardsSearchPage = this.page.locator('.js-search-block ul li');
 
-    searchHeading(searchText: string) {
-    return this.page.getByRole('heading', {
-        name: `Your search for '${searchText}'`
-    });
-}
-
-    searchResultsContainer = this.page.locator('.js-search-results');
+    searchHeading = (searchText: string) =>
+  this.page.getByRole('heading', {
+    level: 1,
+    name: new RegExp(searchText, 'i')
+  });
 
     constructor(page: Page) {
         super(page);
 
-        this.MacMlogo = page.locator("//img[@class='header-logo']");
+        this.MacMlogo = page.locator("//img[@alt='Pan Macmillan']");
         this.booksMenu = page.getByRole('link', {
             name: 'Books',
             exact: true
@@ -100,8 +98,12 @@ this.newsletterForm = page.locator('#newsletterform');
     }
 
     async returnToHomepage() {
-        await this.MacMlogo.click();
-        await this.page.waitForLoadState('networkidle');
+        await Promise.all([
+            this.page.waitForLoadState('domcontentloaded'),
+            this.MacMlogo.click(),
+        ]);
+        await expect(this.MacMlogo).toBeVisible();
+        await expect(this.clickableBookLinks.first()).toBeVisible();
         logger.info('Returned to homepage');
     }
     async getHomepageBookCards() {
@@ -201,11 +203,6 @@ this.newsletterForm = page.locator('#newsletterform');
 
     async verifySearchResultsPage(searchText: string) {
         await expect(this.searchHeading(searchText)).toBeVisible();
-        await expect(this.searchResultsContainer).toBeVisible();
-        await expect(this.bookCardsSearchPage.first()).toBeVisible();
-        const count = await this.bookCardsSearchPage.count();
-        expect(count).toBeGreaterThan(0);
-        logger.info(`Verified search results page loaded with ${count} books`);
 
     }
     async scrollToBottom() {

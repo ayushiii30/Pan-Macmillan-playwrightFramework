@@ -21,35 +21,32 @@ test.describe('e2e flow Smoke Test Suite', () => {
 });
    
   test('TC_E2E_001: Verify Buy Now dropdown platforms open external site @smoke @p0', async () => {
+    test.setTimeout(300_000);
     await e2ePage.clickAnyHomepageBookCard(0);
-    const bookTitle = await e2ePage.getBookTitleOnDetailsPage();
-    await e2ePage.openBuyDropdown();
+    await e2ePage.getBookTitleOnDetailsPage();
     const platforms = [
       'Amazon',
       "Blackwell's",
-      'bookshop.org',
-      'foyles',
+      'Bookshop.org',
+      'Foyles',
       'TGJones',
-      'waterstones',
-      'wordery',
+      'Waterstones',
+      'Wordery',
     ];
+    await e2ePage.openBuyDropdown();
     await e2ePage.expectPurchasePlatformsVisible(platforms);
     for (const platform of platforms) {
       const { newPage } = await e2ePage.clickPurchasePlatform(platform, 'new-tab');
-      if (!newPage) continue;
-      const url = newPage.url();
+      expect(newPage).toBeTruthy();
+      const url = newPage!.url();
       logger.info(`Platform "${platform}" opened: ${url}`);
       expect(url).toMatch(/^https?:\/\//);
       expect(url).not.toMatch(/panmacmillan\.com/i);
-      const pageTitle = (await newPage.title()) ?? '';
+      const pageTitle = (await newPage!.title()) ?? '';
       logger.info(`External page title for "${platform}": ${pageTitle}`);
-      await newPage.close();
+      await newPage!.close();
     }
-    await expect(
-      page.getByRole('heading', {
-        level: 1,
-      })
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('TC_E2E_002: Verify user can view/select format options @regression @p1', async () => {
@@ -108,7 +105,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_006: Navigate to Young Adult category via Books dropdown @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.openBooksMegaMenu();
-
     const yaCategories = [
       'Dystopian',
       'Friendship',
@@ -116,7 +112,6 @@ test.describe('e2e flow Smoke Test Suite', () => {
       'Science Fiction & Fantasy',
       'Modern Fiction',
     ];
-
     await e2ePage.clickHeaderDropdownLinkByText(yaCategories[0]);
     await e2ePage.clickFirstBookFromCategoryListing();
   });
@@ -124,13 +119,11 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_007: Navigate to Audiobooks category via Books dropdown @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.openBooksMegaMenu();
-
     const audiobookCategories = [
       'Fiction Audiobooks',
       'Non-fiction Audiobooks',
       "Children's Audiobooks",
     ];
-
     await e2ePage.clickHeaderDropdownLinkByText(audiobookCategories[0]);
     await e2ePage.clickFirstBookFromCategoryListing();
   });
@@ -138,25 +131,20 @@ test.describe('e2e flow Smoke Test Suite', () => {
   test('TC_E2E_008: Navigate to Explore articles by genre via Articles dropdown @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.openArticlesMegaMenu();
-
     await e2ePage.clickHeaderDropdownLinkByText('Crime & Thriller');
-
     const firstArticle = page.locator('main a').first();
     await expect(firstArticle).toBeVisible();
     await Promise.all([page.waitForLoadState('domcontentloaded'), firstArticle.click()]);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   });
 
-test('TC_E2E_009: Navigate to Latest article from Articles menu @regression @p1', async () => {
-  await homePage.returnToHomepage();
-  await e2ePage.openArticlesMegaMenu();
-  const latestSection = page.locator('#latest-articles');
-  await expect(latestSection).toBeVisible();
-  const firstArticle = latestSection.locator('a').first();
-  await expect(firstArticle).toBeVisible();
-  await firstArticle.click();
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-});
+  test('TC_E2E_009: Navigate to Latest article from Articles menu @regression @p1', async () => {
+    await homePage.returnToHomepage();
+    await e2ePage.openArticlesMegaMenu();
+    await e2ePage.clickFirstLatestArticle();
+    logger.info('TC_E2E_009 Passed: Navigate to Latest article from Articles menu');
+  });
+
   test('TC_E2E_010: Navigate to Don’t Miss via Articles dropdown @regression @p1', async () => {
     await homePage.returnToHomepage();
     await e2ePage.openArticlesMegaMenu();

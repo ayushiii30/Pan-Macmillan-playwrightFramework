@@ -21,9 +21,7 @@ export class E2EPage extends BasePage {
 
     this.header = page.locator('header');
     this.logo = page.locator('img.header-logo');
-    this.booksMenu = page
-  .getByLabel('Open Books menu')
-  .getByRole('link', { name: 'Books' });
+  this.booksMenu = page.getByLabel('Open Books menu');
    this.articlesMenu = page
   .getByLabel('Open Articles menu')
   .getByRole('link', { name: 'Articles' });
@@ -66,15 +64,27 @@ export class E2EPage extends BasePage {
   }
 
   async openBuyDropdown() {
-    await expect(this.buyDropdownButton).toBeVisible();
-    await this.buyDropdownButton.click();
+    await this.ensureBuyDropdownOpen();
   }
- purchasePlatformLink(platformName: string) {
-  return this.page.locator(
-    `[role="menuitem"]`,
-    { hasText: platformName }
-  ).first();
-}
+
+  async ensureBuyDropdownOpen() {
+    await expect(this.buyDropdownButton).toBeVisible();
+    const retailerLink = this.purchasePlatformLink('Amazon');
+    if (!(await retailerLink.isVisible())) {
+      await this.buyDropdownButton.click();
+    }
+    await expect(retailerLink).toBeVisible();
+  }
+
+  purchasePlatformLink(platformName: string) {
+    const escapedName = platformName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return this.page
+      .locator('[role="menuitem"][target="_blank"]')
+      .filter({ hasText: new RegExp(escapedName, 'i') })
+      .first();
+  }
+
+  latestArticlesLinks = this.page.locator('ul.megamenu--latest-articles a');
 
   async expectPurchasePlatformsVisible(platformNames: string[]) {
     for (const platform of platformNames) {
@@ -82,20 +92,29 @@ export class E2EPage extends BasePage {
     }
   }
   async clickPurchasePlatform(platformName: string, target: LinkTarget = 'new-tab') {
+    await this.ensureBuyDropdownOpen();
     const link = this.purchasePlatformLink(platformName);
     await expect(link).toBeVisible();
     await expect(link).toBeEnabled();
 
-    if (target === 'same-tab') {
-      await Promise.all([this.page.waitForLoadState('domcontentloaded'), link.click()]);
+    const opensNewTab = (await link.getAttribute('target')) === '_blank';
+
+    if (target === 'same-tab' || !opensNewTab) {
+      await Promise.all([
+        this.page.waitForLoadState('domcontentloaded'),
+        link.click(),
+      ]);
       return { newPage: null as Page | null };
     }
+
     const context = this.page.context();
     const [newPage] = await Promise.all([
-      context.waitForEvent('page'),
+      context.waitForEvent('page', { timeout: 20000 }),
       link.click(),
     ]);
-    await newPage.waitForLoadState('domcontentloaded');
+    await expect
+      .poll(() => newPage.url(), { timeout: 20000 })
+      .toMatch(/^https?:\/\/.+/);
     return { newPage };
   }
   async openBooksMegaMenu() {
@@ -104,7 +123,6 @@ export class E2EPage extends BasePage {
   }
 
   async openArticlesMegaMenu() {
-    //  await this.booksMenu.scrollIntoViewIfNeeded();
     await this.articlesMenu.hover();
     await expect(this.page.getByText(/explore articles by genre|latest|don'?t miss/i).first()).toBeVisible();
   }
@@ -114,7 +132,7 @@ export class E2EPage extends BasePage {
     await expect(link).toBeVisible();
     const href = (await link.getAttribute('href')) ?? '';
     logger.info(`Clicking header dropdown link "${linkText}" href=${href}`);
-    await Promise.all([ link.click()]);
+    await link.click({ force: true });
   }
 async clickFirstBookFromCategoryListing() {
   const firstBook = this.page.locator('a[data-isbn]').first();
@@ -159,6 +177,18 @@ async expectFormatOptionsVisible(formatOptions: string[]) {
     const link = this.page.getByRole('link', { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }).first();
     await expect(link).toBeVisible();
     await Promise.all( [link.click()]);
+    await expect(this.page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+  }
+
+  async clickFirstLatestArticle() {
+    await expect(this.latestArticlesLinks.first()).toBeVisible();
+    const articleTitle =
+      (await this.latestArticlesLinks.first().textContent())?.trim() ?? '';
+    logger.info(`Clicking latest article: ${articleTitle}`);
+    await Promise.all([
+      this.page.waitForLoadState('domcontentloaded'),
+      this.latestArticlesLinks.first().click(),
+    ]);
     await expect(this.page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   }
 }

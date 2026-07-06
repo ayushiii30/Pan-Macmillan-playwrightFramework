@@ -1,22 +1,43 @@
 info: Returned to homepage
-info: Clicking header dropdown link "Picador Collection" hrinfo: Platform "Amazon" opinfo: Returned to homepage
-info: Clicking header dropdown link "Crime & Thriller" href=/blogs/crime-thriller
+info: Clicking header dropdown link "Fiction Audiobooks" href=/genres/audio/fictiinfo: Platform "Amazon" opened: httpsinfo: Clicking header dropdown link "Books for Babies and Toddlers" href=/genrinfo: Returned to homepinfo: Returned to homepage
+info: Clicking header dropdown link "Dystopian" href=/ginfo: TC_E2E_009 Passed: Naviinfo: Returned to homepage
+info: Scrolled to bottom of homepage
+info: Verified 3 homepage book sections
+info: Verified 24 homepage book cards
+info: Verified homepage book cards structure successfully
+info: Homepage book row layout verified successfully
+info: TC_005 Passed: Verify all homepage book row layout with heading and content
+info: Scrolled to promotional banner
+info: Scrolled to promotional banner
+info: Verified promotional banner CTA is visible
+info: Verified promotional banner CTA is enabled
+info: Captured promotional banner CTA label: Go All In
+info: Verified promotional banner CTA displays "Go All In" on homepage
+info: Captured promotional banner CTA href: /national-year-of-reading
+info: Clicked promotional banner CTA
+info: Clicked promotional banner CTA "Go All info: Verified newsletter subscription success message
+info: Scrolled to newsletter section
+infinfo: Verified navigation to /national-year-of-reading with banner label "Go All In"
+info: TC_006 Passed: Verify CTA button info: Submitted invalid email
+info: Verified invinfo: Returned to homepage
+info: Verified homepage book rows are visible
+info: TC_007 Passed: Verify all book cards are clickable and navigate correctly
 info: Returned to homepage
- Returned to homepage
-info: Clicking header dropdown link "Dystopian" href=/genres/young-adult/dystopian
-522
-info: External page title for "Blackwell's": Daggermouth : Wolfe, : 9781037406522 : Blackwell's
-info: Platform "bookshop.org" opened: https://uk.bookshop.org/a/73/9781037406522
-info: External page title for "bookshop.org": Attention Required! | Cloudflare
-info: Platform "foyles" opened: https://www.foyles.co.uk/book/daggermouth/h-m-wolfe/9781037406522
-info: External page title for "foyles": Daggermouth by H. M. Wolfe | Foyles
-info: Platform "TGJones" opened: https://www.tgjonesonline.co.uk/Search/Keyword?keyword=9781037406522
-info: External page title for "TGJones": Attention Required! | Cloudflare
-info: Platform "waterstones" opened: https://www.waterstones.com/book/daggermouth/h-m-wolfe/9781037406522
-info: External page title for "waterstones": Daggermouth by H. M. Wolfe | Waterstones
-info: Platform "wordery" opened: https://www.wordery.com/book/daggermouth/h-m-wolfe/9781037406522
-info: External page title for "wordery": Daggermouth by H. M. Wolfe | Wordery
+info: Scrolled to editorial section below second book row
+info: Verified editorial section: 4 cards (2 large, 2 small) with headings
+info: Clicked editorial card 0: Authors' Notes: Camille Chong on duality, deception and six books that explore secret identities and double lives
+info: Verified page is not an error page
 info: Returned to homepage
-info: Clicking homepage book card 0 href=/authors/h-m-wolfe/daggermouth/9781037406522
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 1: Quiz: Are you a Rebel, part of the Elite or a Daggermouth?
+info: Verified page is not an error page
 info: Returned to homepage
-info: Clicking header dropdown link "Classics" href=/genres/fiction/classics
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 2: Brilliant books in translation
+info: Verified page is not an error page
+info: Returned to homepage
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 3: 5 easy changes that will actually improve your life
+info: Verified page is not an error page
+info: Verified navigation for all editorial content cards
+info: TC_008 Passed: Verify editorial section layout with mixed card sizes
