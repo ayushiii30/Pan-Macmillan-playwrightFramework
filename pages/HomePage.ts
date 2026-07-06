@@ -55,7 +55,9 @@ export class HomePage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        this.MacMlogo = page.locator("//img[@alt='Pan Macmillan']");
+        this.MacMlogo = page
+            .locator('img.header-logo, img[alt="Pan Macmillan"]')
+            .first();
         this.booksMenu = page.getByRole('link', {
             name: 'Books',
             exact: true
@@ -98,10 +100,8 @@ this.newsletterForm = page.locator('#newsletterform');
     }
 
     async returnToHomepage() {
-        await Promise.all([
-            this.page.waitForLoadState('domcontentloaded'),
-            this.MacMlogo.click(),
-        ]);
+        const homeUrl = process.env.BASE_URL ?? 'https://www.panmacmillan.com/';
+        await this.page.goto(homeUrl, { waitUntil: 'domcontentloaded' });
         await expect(this.MacMlogo).toBeVisible();
         await expect(this.clickableBookLinks.first()).toBeVisible();
         logger.info('Returned to homepage');

@@ -7,6 +7,7 @@ let homePage: HomePage;
 let e2ePage: E2EPage;
 
 test.describe('e2e flow Smoke Test Suite', () => {
+    test.describe.configure({ mode: 'serial' });
 
     test.beforeAll(async ({ browser }) => {
         page = await browser.newPage();

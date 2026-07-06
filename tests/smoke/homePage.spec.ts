@@ -6,6 +6,7 @@ let page: Page;
 let homePage: HomePage;
 
 test.describe('Homepage Smoke Test Suite', () => {
+    test.describe.configure({ mode: 'serial' });
 
     test.beforeAll(async ({ browser }) => {
         page = await browser.newPage();

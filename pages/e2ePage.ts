@@ -20,7 +20,7 @@ export class E2EPage extends BasePage {
     super(page);
 
     this.header = page.locator('header');
-    this.logo = page.locator('img.header-logo');
+    this.logo = page.locator('img.header-logo, img[alt="Pan Macmillan"]').first();
   this.booksMenu = page.getByLabel('Open Books menu');
    this.articlesMenu = page
   .getByLabel('Open Articles menu')
