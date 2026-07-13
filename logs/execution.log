@@ -1,4 +1,78 @@
+info: Verified logo is visible on homepage
+info: TC_001 Passed: Verify homepage loads successfully
+info: Alinfo: Platform "Amazon" opened: https://www.amazon.co.uk/s/ref=nb_sb_noss?url=search-alias%3Daps&tag=panmac-21&field-keywords=9781035097685
+info: External page title for "Amazon": 
+info: Platform "Blackwell's" opened: https://blackwells.co.uk/bookshop/product/9781035097685
+info: External page title for "Blackwell's": The Showgirl and the Prince : Ruthie Henshall : 9781035097685 : Blackwell's
+info: Platform "Bookshop.org" opened: https://uk.bookshop.org/a/73/9781035097685
+info: External page title for "Bookshop.org": Attention Required! | Cloudflare
+info: Platform "Foyles" opened: https://www.foyles.co.uk/book/the-showgirl-and-the-prince/ruthie-henshall/9781035097685
+info: External page title for "Foyles": The Showgirl and the Prince by Ruthie Henshall | Foyles
+info: Platform "TGJones" opened: https://www.tgjonesonline.co.uk/Search/Keyword?keyword=9781035097685
+info: External page title for "TGJones": Attention Required! | Cloudflare
+info: Platform "Waterstones" opened: https://www.waterstones.com/book/the-showgirl-and-the-prince/ruthie-henshall/9781035097685
+info: External page title for "Waterstones": 
+info: Platform "Wordery" opened: https://www.wordery.com/book/the-showgirl-and-the-prince/ruthie-henshall/9781035097685
+info: External page title for "Wordery": The Showgirl and the Prince by Ruthie Henshall | Wordery
 info: Returned to homepage
 info: Clicking homepage book card 0 href=/authors/ruthie-henshall/the-showgirl-and-the-prince/9781035097685
 info: Returned to homepage
 info: Clicking header dropdown link "Classics" href=/genres/fiction/classics
+info: Returned to homepage
+info: Clicking header dropdown link "Biography" href=/genres/adult-non-fiction/biography
+info: Returned to homepage
+info: Clicking header dropdown link "Books for Babies and Toddlers" href=/genres/baby-toddler-books
+info: Returned to homepage
+info: Clicking header dropdown link "Dystopian" href=/genres/young-adult/dystopian
+info: Returned to homepage
+info: Clicking header dropdown link "Fiction Audiobooks" href=/genres/audio/fiction
+info: Returned to homepage
+info: Clicking header dropdown link "Crime & Thriller" href=/blogs/crime-thriller
+info: Returned to homepage
+info: Clicking latest article: Peter James's bestselling Roy Grace books in order
+info: TC_E2E_009 Passed: Navigate to Latest article from Articles menu
+info: Returned to homepage
+info: Clicking header dropdown link "Picador Collection" href=/picador-collection
+ section below second book row
+info: Verified editorial section: 4 cards (2 large, 2 small) with headings
+info: Clicked editorial card 0: Authors' Notes: Camille Chong on duality, deception and six books that explore secret identities and double lives
+info: Verified page is not an error page
+info: Returned to homepage
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 1: Quiz: Are you a Rebel, part of the Elite or a Daggermouth?
+info: Verified page is not an error page
+info: Returned to homepage
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 2: Brilliant books in translation
+info: Verified page is not an error page
+info: Returned to homepage
+info: Scrolled to editorial section below second book row
+info: Clicked editorial card 3: 5 easy changes that will actually improve your life
+info: Verified page is not an error page
+info: Verified navigation for all editorial content cards
+info: TC_008 Passed: Verify editorial section layout with mixed card sizes
+info: Returned to homepage
+info: Scrolled to bottom feature cards section
+info: Verified bottom feature cards section is visible
+info: Clicked bottom feature card 0: 40 brilliant audiobooks for kids of all ages
+info: Verified page is not an error page
+info: Returned to homepage
+info: Scrolled to bottom feature cards section
+info: Clicked bottom feature card 1: The best football books for kids
+info: Verified page is not an error page
+info: Verified navigation for all bottom feature cards
+info: TC_009 Passed: Verify both feature cards are clickable and navigate correctly
+info: Returned to homepage
+info: Scrolled to newsletter section
+info: Verified newsletter section visibility
+info: Subscribed using email: ayushiiagrawal04@gmail.com
+info: Verified newsletter subscription success message
+info: Scrolled to newsletter section
+info: Clicked Subscribe without entering email
+info: Verified email required validation
+info: Scrolled to newsletter section
+info: Submitted invalid email
+info: Verified invalid email validation
+info: Scrolled to newsletter section
+info: Attempted subscription without consent
+info: Verified consent checkbox not selected
