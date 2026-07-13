@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"6b935bb02e72282d7fe24e16b6de5d4d","name":"smoke/homePage.spec.ts","statistic":{"failed":0,"broken":0,"skipped":0,"passed":13,"unknown":0,"total":13}},{"uid":"0b434391e3b9abfb7e3aae96edb885fd","name":"smoke/e2eFlow.spec.ts","statistic":{"failed":0,"broken":0,"skipped":0,"passed":10,"unknown":0,"total":10}}]}
